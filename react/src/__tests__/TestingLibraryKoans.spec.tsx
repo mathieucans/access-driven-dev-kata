@@ -1,21 +1,54 @@
 // for useful documentation, please refer to https://testing-library.com/docs/queries/about/
 
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 
 const __REPLACE_ME__ = 'replace me to make this test pass'
 
 describe('some small exercices to get familliar with testing library', () => {
   beforeEach(() => {
     render(
-      <div>
-        <header><button aria-label="Close">X</button></header>
+      <body>
+        <header>
+          <button aria-label="Close">X</button>
+        </header>
         <h1>Kick start for testing library</h1>
 
         <h2>make all test pass</h2>
 
+        <label id="search-label">Search</label>
+        <input aria-labelledby="search-label" placeholder="Search..." />
+
         <button>Close</button>
-      </div>,
+      </body>,
     )
+  })
+
+  describe('testing library demo', () => {
+    it('access header 1', () =>{
+      // try to access bad element to learn feedback
+      //screen.getByRole('heading', { level: 1, name: 'demo testing library' })
+    })
+    it('access multiple elements', () => {
+      // try to get multiple element
+      //screen.getByRole('button', { name: 'Close'})
+      //const elts =  screen.getAllByRole('button', { name: /close/i })
+      //expect(elts).toHaveLength(2)
+    })
+    it('use within', () =>{
+      // within (header has role banner inside a body element https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/HTML5.html
+      // within(screen.getByRole('banner')).getByRole('button', { name: 'Close' })
+    })
+    it('event example', () => {
+      const button = within(screen.getByRole('banner')).getByRole('button', { name: 'Close' })
+      fireEvent.click(button)
+    })
+    it('access with label', () => {
+      const searchInputByLabel = screen.getByLabelText('Search')
+      const searchInputByRole = screen.getByRole('textbox', {name: 'Search'})
+
+      fireEvent.change(searchInputByLabel, { target: { value: 'hello world' } })
+      expect(searchInputByRole).toHaveValue('hello world')
+    })
   })
 
   describe('getByRole', () => {
