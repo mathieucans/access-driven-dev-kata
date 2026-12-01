@@ -62,7 +62,11 @@ Guided kata instructions
 
 - Write test that fill fields first name, last name and email, then click ok
 - Check in this test that the main page display the new entry in the table
-
+- Questions :
+  - Did you use getByLabelText or getByRole to access inputs ?
+  - What are the difference between testing the table instead of check that data are correctly stored in the simulator ?
+  - Did you try to fill the form with a screen reader activated ?
+  
 ## send greet
 
 ## debrief
