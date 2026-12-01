@@ -39,9 +39,10 @@ Guided kata instructions
 
 ### Open a dialog
  - Write test that click on the "add people" button then verify that a dialog named "Add people to address book" is displayed
- - Make the test pass with a modal dialog that contains only a head 1
+ - Make the test pass with a modal dialog that contains only a head 1 
+ - (if you struggle to make your test pass, you should read [💡 How to open a modal compatible with Testing Library](./tips-how-to-open-a-modal-compatible-with-testing-library.md))
  - Questions :
-     - Did you use a <dialog> or e <div> tag to implement this test ?
+     - Did you use a <dialog> or a <div> tag to implement this test ?
      - Did you link the title with the accessible name of the dialog ?
      - Did you try to access your work with a screen reader ? How was your experience ?
 
