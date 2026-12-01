@@ -9,6 +9,7 @@ const props = defineProps<{
 
 const entries = ref<Entry[]>([])
 const addPeopleDialog = useTemplateRef('addPeopleDialog')
+const newEntry = ref<Entry>({ firstName: '', lastName: '', email: '' })
 
 onMounted(async () => {
   entries.value = await props.sendGreeting.listEntries()
@@ -20,6 +21,13 @@ function openAddPeopleDialog() {
 
 function closeAddPeopleDialog() {
   addPeopleDialog.value?.close()
+}
+
+async function addEntry() {
+  await props.sendGreeting.storeEntry(newEntry.value)
+  entries.value = await props.sendGreeting.listEntries()
+  newEntry.value = { firstName: '', lastName: '', email: '' }
+  closeAddPeopleDialog()
 }
 </script>
 
@@ -48,7 +56,22 @@ function closeAddPeopleDialog() {
 
   <dialog ref="addPeopleDialog" aria-labelledby="add-people-dialog-title">
     <h1 id="add-people-dialog-title">Add people to address book</h1>
-    <button type="button" @click="closeAddPeopleDialog">Cancel</button>
+    <form @submit.prevent="addEntry">
+      <div>
+        <label for="first-name">First name</label>
+        <input id="first-name" type="text" v-model="newEntry.firstName" />
+      </div>
+      <div>
+        <label for="last-name">Last name</label>
+        <input id="last-name" type="text" v-model="newEntry.lastName" />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" type="email" v-model="newEntry.email" />
+      </div>
+      <button type="submit">Ok</button>
+      <button type="button" @click="closeAddPeopleDialog">Cancel</button>
+    </form>
   </dialog>
 </template>
 
