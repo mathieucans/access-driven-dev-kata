@@ -10,6 +10,7 @@ interface AppProps {
 function App({ sendGreeting }: AppProps) {
   const [entries, setEntries] = useState<Entry[]>([])
   const [newEntry, setNewEntry] = useState<Entry>({ firstName: '', lastName: '', email: '' })
+  const [selectedEmails, setSelectedEmails] = useState<Set<string>>(new Set())
   const addPeopleDialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -32,6 +33,23 @@ function App({ sendGreeting }: AppProps) {
     closeAddPeopleDialog()
   }
 
+  function toggleSelection(entry: Entry) {
+    setSelectedEmails((previous) => {
+      const next = new Set(previous)
+      if (next.has(entry.email)) {
+        next.delete(entry.email)
+      } else {
+        next.add(entry.email)
+      }
+      return next
+    })
+  }
+
+  async function sendGreet() {
+    const selectedEntries = entries.filter((entry) => selectedEmails.has(entry.email))
+    await sendGreeting.sendGreet(selectedEntries)
+  }
+
   return (
     <>
       <h1>Greeting App</h1>
@@ -50,11 +68,22 @@ function App({ sendGreeting }: AppProps) {
               <td>{entry.firstName}</td>
               <td>{entry.lastName}</td>
               <td>{entry.email}</td>
-              <td></td>
+              <td>
+                <input
+                  type="checkbox"
+                  aria-label={`Select ${entry.firstName} ${entry.lastName}`}
+                  checked={selectedEmails.has(entry.email)}
+                  onChange={() => toggleSelection(entry)}
+                />
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
+
+      <button type="button" onClick={sendGreet}>
+        Send
+      </button>
 
       <button type="button" onClick={openAddPeopleDialog}>
         Add people
