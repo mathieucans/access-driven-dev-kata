@@ -68,8 +68,13 @@ Guided kata instructions
   - Did you try to fill the form with a screen reader activated ?
   
 ## send greet
- - Add test to select some entries, click on send buttons. Verify through simulator that messages are sent so selected entries 
-
+ - Add test to select some entries, click on send buttons. Verify through simulator that messages are sent so selected entries
+ - Questions :
+   - How did you give each checkbox a unique accessible name? 
+   - What would happen to a screen reader user if all checkboxes were just labeled 'Selected'?
+   - Did you try selecting entries and sending with a screen reader / keyboard only (no mouse)?
+   - Was it clear which entries were selected before clicking Send?
+   
 ## debrief
 
 - Look at your tests.
@@ -79,9 +84,11 @@ Guided kata instructions
 - What are your feeling about accessibility ?
     - Did you try a screen reader ?
     - Did you meet surprising difficulty or ease ?
+    - Did you try to mask your application and use it only with keyboard and the screen reader ?
 
-Clues :
+### Clues :
 
 - Adapter contract testing
 - Page object
-- 
+
+![Improve your tests with page object](./coarse-grained-test.png)
