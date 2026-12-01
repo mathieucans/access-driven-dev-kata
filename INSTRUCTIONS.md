@@ -2,6 +2,7 @@ Guided kata instructions
 ===
 
 ## Application title
+
 - Write a test to check the page contains a title "Greeting App" with getByRole
 - Execute the test and check it fails. Pay attention on the failure message.
     - Which feedback is given to you by testing library ?
@@ -10,6 +11,7 @@ Guided kata instructions
 - Everything is green, you can commit before playing with the next step.
 
 ## Play with testing library query
+
 - Duplicate the title in the component with the same text "Address Book" and run the test again.
     - Does your test still green ? Why ?
 - Rewrite your test using getAll... instead of getBy...
@@ -19,6 +21,7 @@ Guided kata instructions
 - Revert your code to have only one title checked by getByRole.
 
 ## table and header
+
 - Write a test ensuring a table with the accessible name 'Address Book entries' is displayed.
 - Make the test pass.
 - Questions :
@@ -29,6 +32,7 @@ Guided kata instructions
 ## (optional) write send greeting simulator
 
 ## Fill with data
+
 - Write a new test that uses the SendGreetingSimulator to populate two entries, then verify the table displays them correct
 - Questions :
     - How does a screen reader describe your application ?
@@ -38,25 +42,31 @@ Guided kata instructions
 ## add entry
 
 ### Open a dialog
- - Write test that click on the "add people" button then verify that a dialog named "Add people to address book" is displayed
- - Make the test pass with a modal dialog that contains only a head 1 
- - (if you struggle to make your test pass, you should read [💡 How to open a modal compatible with Testing Library](./tips-how-to-open-a-modal-compatible-with-testing-library.md))
- - Questions :
-     - Did you use a <dialog> or a <div> tag to implement this test ?
-     - Did you link the title with the accessible name of the dialog ?
-     - Did you try to access your work with a screen reader ? How was your experience ?
+
+- Write test that click on the "add people" button then verify that a dialog named "Add people to address book" is displayed
+- Make the test pass with a modal dialog that contains only a head 1
+- (if you struggle to make your test pass, you should read [💡 How to open a modal compatible with Testing Library](./tips-how-to-open-a-modal-compatible-with-testing-library.md))
+- Questions :
+    - Did you use a ```<dialog>``` or a ```<div>``` tag to implement this test ?
+    - Did you link the title with the accessible name of the dialog ?
+    - Did you try to access your work with a screen reader ? How was your experience ?
 
 ### Cancel button
- - Write a test that check the dialog is not displayed anymore when click on cancel button
- - Make the test pass
-   
+
+- Write a test that check the dialog is not displayed anymore when click on cancel button
+- Make the test pass
+- Questions :
+    - did you use [```within```](https://testing-library.com/docs/dom-testing-library/api-within/) keyword to access the button ?
+
 ### Accessible form
- - Write test that fill fields first name, last name and email, then click ok
- - Check in this test that the main page display the new entry in the table
- 
+
+- Write test that fill fields first name, last name and email, then click ok
+- Check in this test that the main page display the new entry in the table
+
 ## send greet
 
 ## debrief
+
 - Look at your tests.
     - How do they describe application behavior ? How can you improve their readability ?
     - Do you feel confident to add functionnality without introduce regression ?
@@ -66,6 +76,7 @@ Guided kata instructions
     - Did you meet surprising difficulty or ease ?
 
 Clues :
+
 - Adapter contract testing
 - Page object
 - 
