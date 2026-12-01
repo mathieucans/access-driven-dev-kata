@@ -37,6 +37,22 @@ Guided kata instructions
 
 ## add entry
 
+### Open a dialog
+ - Write test that click on the "add people" button then verify that a dialog named "Add people to address book" is displayed
+ - Make the test pass with a modal dialog that contains only a head 1
+ - Questions :
+     - Did you use a <dialog> or e <div> tag to implement this test ?
+     - Did you link the title with the accessible name of the dialog ?
+     - Did you try to access your work with a screen reader ? How was your experience ?
+
+### Cancel button
+ - Write a test that check the dialog is not displayed anymore when click on cancel button
+ - Make the test pass
+   
+### Accessible form
+ - Write test that fill fields first name, last name and email, then click ok
+ - Check in this test that the main page display the new entry in the table
+ 
 ## send greet
 
 ## debrief
