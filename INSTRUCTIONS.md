@@ -31,11 +31,13 @@ Guided kata instructions
 
 ## (optional) write send greeting simulator
 
+⏱️ short on time? skip this step by cherry-picking the ready-made simulator: `git cherry-pick d72a8cd`
+
 - Define the domain port `SendGreeting` with `storeEntry`, `listEntries` and `sendGreet`.
 - Implement a `SendGreetingSimulator` adapter that keeps entries and sent greetings in memory, to use in tests instead of a real backend.
 - Questions :
-  - Why implement a simulator instead of mocking the port directly in each test?
-  - What would a contract test look like, to make sure the simulator behaves like the real adapter?
+    - Why implement a simulator instead of mocking the port directly in each test?
+    - What would a contract test look like, to make sure the simulator behaves like the real adapter?
 
 ## Fill with data
 
