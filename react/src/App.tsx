@@ -1,20 +1,11 @@
-import { Routes } from 'react-router'
-import { routes } from './router'
+import { SendGreetingSimulator } from './adapter/send-greeting.simulator'
 
-function App() {
-  return (
-    <>
-      <h1>You did it!</h1>
-      <p>
-        Visit{' '}
-        <a href="https://react.dev/" target="_blank" rel="noopener">
-          react.dev
-        </a>{' '}
-        to read the documentation
-      </p>
-      <Routes>{routes}</Routes>
-    </>
-  )
+interface AppProps {
+  sendGreeting: SendGreetingSimulator
+}
+
+function App({ sendGreeting }: AppProps) {
+  return <h1>Greeting App</h1>
 }
 
 export default App

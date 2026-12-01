@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/react'
-import { BrowserRouter } from 'react-router'
 import App from '../App'
+import { SendGreetingSimulator } from '../adapter/send-greeting.simulator'
 
 describe('App', () => {
-  it('renders properly', async () => {
-    render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    )
-    expect(await screen.findByText('You did it!')).toBeVisible()
+  let simulator: SendGreetingSimulator
+
+  beforeEach(() => {
+    simulator = new SendGreetingSimulator()
   })
 
-
+  it('should have a title with the text "Greeting App"', async () => {
+    render(<App sendGreeting={simulator} />)
+    expect(await screen.findByRole('heading', { name: 'Greeting App' })).toBeInTheDocument()
+  })
 })
