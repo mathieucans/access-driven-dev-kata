@@ -59,4 +59,21 @@ describe('App', () => {
 
     expect(screen.queryByRole('dialog', { name: 'Add people to address book' })).not.toBeInTheDocument()
   })
+
+  it('should add a new entry to the table when filling and submitting the form', async () => {
+    render(<App sendGreeting={simulator} />)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Add people' }))
+    const dialog = screen.getByRole('dialog', { name: 'Add people to address book' })
+
+    await userEvent.type(within(dialog).getByLabelText('First name'), 'Alice')
+    await userEvent.type(within(dialog).getByLabelText('Last name'), 'Martin')
+    await userEvent.type(within(dialog).getByLabelText('Email'), 'alice@example.com')
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Ok' }))
+
+    expect(screen.getByRole('cell', { name: 'Alice' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'Martin' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'alice@example.com' })).toBeInTheDocument()
+  })
 })

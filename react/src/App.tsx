@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { Entry } from './domain/entry'
 import { SendGreetingSimulator } from './adapter/send-greeting.simulator'
 
@@ -8,6 +9,7 @@ interface AppProps {
 
 function App({ sendGreeting }: AppProps) {
   const [entries, setEntries] = useState<Entry[]>([])
+  const [newEntry, setNewEntry] = useState<Entry>({ firstName: '', lastName: '', email: '' })
   const addPeopleDialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -20,6 +22,14 @@ function App({ sendGreeting }: AppProps) {
 
   function closeAddPeopleDialog() {
     addPeopleDialogRef.current?.close()
+  }
+
+  async function addEntry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    await sendGreeting.storeEntry(newEntry)
+    setEntries(await sendGreeting.listEntries())
+    setNewEntry({ firstName: '', lastName: '', email: '' })
+    closeAddPeopleDialog()
   }
 
   return (
@@ -52,9 +62,39 @@ function App({ sendGreeting }: AppProps) {
 
       <dialog ref={addPeopleDialogRef} aria-labelledby="add-people-dialog-title">
         <h1 id="add-people-dialog-title">Add people to address book</h1>
-        <button type="button" onClick={closeAddPeopleDialog}>
-          Cancel
-        </button>
+        <form onSubmit={addEntry}>
+          <div>
+            <label htmlFor="first-name">First name</label>
+            <input
+              id="first-name"
+              type="text"
+              value={newEntry.firstName}
+              onChange={(e) => setNewEntry({ ...newEntry, firstName: e.target.value })}
+            />
+          </div>
+          <div>
+            <label htmlFor="last-name">Last name</label>
+            <input
+              id="last-name"
+              type="text"
+              value={newEntry.lastName}
+              onChange={(e) => setNewEntry({ ...newEntry, lastName: e.target.value })}
+            />
+          </div>
+          <div>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              value={newEntry.email}
+              onChange={(e) => setNewEntry({ ...newEntry, email: e.target.value })}
+            />
+          </div>
+          <button type="submit">Ok</button>
+          <button type="button" onClick={closeAddPeopleDialog}>
+            Cancel
+          </button>
+        </form>
       </dialog>
     </>
   )
