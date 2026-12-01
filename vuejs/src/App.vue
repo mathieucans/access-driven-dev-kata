@@ -1,9 +1,17 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import type { Entry } from './domain/entry'
 import type { SendGreetingSimulator } from './adapter/send-greeting.simulator'
 
-defineProps<{
+const props = defineProps<{
   sendGreeting: SendGreetingSimulator
 }>()
+
+const entries = ref<Entry[]>([])
+
+onMounted(async () => {
+  entries.value = await props.sendGreeting.listEntries()
+})
 </script>
 
 <template>
@@ -17,7 +25,14 @@ defineProps<{
         <th>Selected</th>
       </tr>
     </thead>
-    <tbody></tbody>
+    <tbody>
+      <tr v-for="entry in entries" :key="entry.email">
+        <td>{{ entry.firstName }}</td>
+        <td>{{ entry.lastName }}</td>
+        <td>{{ entry.email }}</td>
+        <td></td>
+      </tr>
+    </tbody>
   </table>
 </template>
 
