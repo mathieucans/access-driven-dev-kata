@@ -17,6 +17,10 @@ onMounted(async () => {
 function openAddPeopleDialog() {
   addPeopleDialog.value?.showModal()
 }
+
+function closeAddPeopleDialog() {
+  addPeopleDialog.value?.close()
+}
 </script>
 
 <template>
@@ -44,6 +48,7 @@ function openAddPeopleDialog() {
 
   <dialog ref="addPeopleDialog" aria-labelledby="add-people-dialog-title">
     <h1 id="add-people-dialog-title">Add people to address book</h1>
+    <button type="button" @click="closeAddPeopleDialog">Cancel</button>
   </dialog>
 </template>
 
