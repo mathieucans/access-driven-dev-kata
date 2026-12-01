@@ -33,6 +33,7 @@
     "@angular/compiler-cli": "^19.2.0",
     "@testing-library/angular": "^17.3.7",
     "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/user-event": "^14.6.13",
     "angular-eslint": "21.0.1",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
