@@ -68,6 +68,7 @@ Guided kata instructions
   - Did you try to fill the form with a screen reader activated ?
   
 ## send greet
+ - Add test to select some entries, click on send buttons. Verify through simulator that messages are sent so selected entries 
 
 ## debrief
 
