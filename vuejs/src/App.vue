@@ -10,6 +10,7 @@ const props = defineProps<{
 const entries = ref<Entry[]>([])
 const addPeopleDialog = useTemplateRef('addPeopleDialog')
 const newEntry = ref<Entry>({ firstName: '', lastName: '', email: '' })
+const selectedEmails = ref<Set<string>>(new Set())
 
 onMounted(async () => {
   entries.value = await props.sendGreeting.listEntries()
@@ -29,6 +30,21 @@ async function addEntry() {
   newEntry.value = { firstName: '', lastName: '', email: '' }
   closeAddPeopleDialog()
 }
+
+function toggleSelection(entry: Entry) {
+  const next = new Set(selectedEmails.value)
+  if (next.has(entry.email)) {
+    next.delete(entry.email)
+  } else {
+    next.add(entry.email)
+  }
+  selectedEmails.value = next
+}
+
+async function sendGreet() {
+  const selectedEntries = entries.value.filter((entry) => selectedEmails.value.has(entry.email))
+  await props.sendGreeting.sendGreet(selectedEntries)
+}
 </script>
 
 <template>
@@ -47,10 +63,19 @@ async function addEntry() {
         <td>{{ entry.firstName }}</td>
         <td>{{ entry.lastName }}</td>
         <td>{{ entry.email }}</td>
-        <td></td>
+        <td>
+          <input
+            type="checkbox"
+            :aria-label="`Select ${entry.firstName} ${entry.lastName}`"
+            :checked="selectedEmails.has(entry.email)"
+            @change="toggleSelection(entry)"
+          />
+        </td>
       </tr>
     </tbody>
   </table>
+
+  <button type="button" @click="sendGreet">Send</button>
 
   <button type="button" @click="openAddPeopleDialog">Add people</button>
 

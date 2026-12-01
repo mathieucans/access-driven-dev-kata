@@ -77,4 +77,27 @@ describe('App', () => {
     expect(screen.getByRole('cell', { name: 'Martin' })).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: 'alice@example.com' })).toBeInTheDocument()
   })
+
+  it('should send a greeting only to selected entries', async () => {
+    await simulator.storeEntry({ firstName: 'John', lastName: 'Doe', email: 'john@example.com' })
+    await simulator.storeEntry({ firstName: 'Jane', lastName: 'Smith', email: 'jane@example.com' })
+    await simulator.storeEntry({ firstName: 'Bob', lastName: 'Brown', email: 'bob@example.com' })
+
+    render(App, { props: { sendGreeting: simulator } })
+
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Select John Doe' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select Jane Smith' }))
+
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+
+    expect(simulator.greetsSent()).toEqual([
+      {
+        entries: [
+          { firstName: 'John', lastName: 'Doe', email: 'john@example.com' },
+          { firstName: 'Jane', lastName: 'Smith', email: 'jane@example.com' },
+        ],
+        message: '',
+      },
+    ])
+  })
 })
