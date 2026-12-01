@@ -1,10 +1,17 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/vue'
 import App from '../App.vue'
+import { SendGreetingSimulator } from '../adapter/send-greeting.simulator'
 
 describe('App', () => {
-  it('renders properly', async () => {
-    render(App)
-    expect(await screen.findByText('You did it!')).toBeVisible()
+  let simulator: SendGreetingSimulator
+
+  beforeEach(() => {
+    simulator = new SendGreetingSimulator()
+  })
+
+  it('should have a title with the text "Greeting App"', async () => {
+    render(App, { props: { sendGreeting: simulator } })
+    expect(await screen.findByRole('heading', { name: 'Greeting App' })).toBeInTheDocument()
   })
 })
