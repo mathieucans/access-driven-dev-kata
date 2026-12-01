@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import App from '../App'
 import { SendGreetingSimulator } from '../adapter/send-greeting.simulator'
 
@@ -36,5 +37,15 @@ describe('App', () => {
     expect(screen.getByRole('cell', { name: 'Jane' })).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: 'Smith' })).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: 'jane@example.com' })).toBeInTheDocument()
+  })
+
+  it('should open a dialog to add people when clicking the "Add people" button', async () => {
+    render(<App sendGreeting={simulator} />)
+
+    expect(screen.queryByRole('dialog', { name: 'Add people to address book' })).not.toBeInTheDocument()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Add people' }))
+
+    expect(screen.getByRole('dialog', { name: 'Add people to address book' })).toBeInTheDocument()
   })
 })

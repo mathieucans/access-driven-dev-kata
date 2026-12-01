@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Entry } from './domain/entry'
 import { SendGreetingSimulator } from './adapter/send-greeting.simulator'
 
@@ -8,10 +8,15 @@ interface AppProps {
 
 function App({ sendGreeting }: AppProps) {
   const [entries, setEntries] = useState<Entry[]>([])
+  const addPeopleDialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     sendGreeting.listEntries().then(setEntries)
   }, [sendGreeting])
+
+  function openAddPeopleDialog() {
+    addPeopleDialogRef.current?.showModal()
+  }
 
   return (
     <>
@@ -36,6 +41,14 @@ function App({ sendGreeting }: AppProps) {
           ))}
         </tbody>
       </table>
+
+      <button type="button" onClick={openAddPeopleDialog}>
+        Add people
+      </button>
+
+      <dialog ref={addPeopleDialogRef} aria-labelledby="add-people-dialog-title">
+        <h1 id="add-people-dialog-title">Add people to address book</h1>
+      </dialog>
     </>
   )
 }
