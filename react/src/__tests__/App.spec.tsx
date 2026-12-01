@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../App'
 import { SendGreetingSimulator } from '../adapter/send-greeting.simulator'
@@ -47,5 +47,16 @@ describe('App', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Add people' }))
 
     expect(screen.getByRole('dialog', { name: 'Add people to address book' })).toBeInTheDocument()
+  })
+
+  it('should close the dialog when clicking the cancel button', async () => {
+    render(<App sendGreeting={simulator} />)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Add people' }))
+    const dialog = screen.getByRole('dialog', { name: 'Add people to address book' })
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+
+    expect(screen.queryByRole('dialog', { name: 'Add people to address book' })).not.toBeInTheDocument()
   })
 })

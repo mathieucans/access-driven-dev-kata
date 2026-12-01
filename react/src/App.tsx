@@ -18,6 +18,10 @@ function App({ sendGreeting }: AppProps) {
     addPeopleDialogRef.current?.showModal()
   }
 
+  function closeAddPeopleDialog() {
+    addPeopleDialogRef.current?.close()
+  }
+
   return (
     <>
       <h1>Greeting App</h1>
@@ -48,6 +52,9 @@ function App({ sendGreeting }: AppProps) {
 
       <dialog ref={addPeopleDialogRef} aria-labelledby="add-people-dialog-title">
         <h1 id="add-people-dialog-title">Add people to address book</h1>
+        <button type="button" onClick={closeAddPeopleDialog}>
+          Cancel
+        </button>
       </dialog>
     </>
   )
