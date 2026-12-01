@@ -23,4 +23,18 @@ describe('App', () => {
     expect(screen.getByRole('columnheader', { name: 'Email' })).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'Selected' })).toBeInTheDocument()
   })
+
+  it('should display entries from the simulator', async () => {
+    await simulator.storeEntry({ firstName: 'John', lastName: 'Doe', email: 'john@example.com' })
+    await simulator.storeEntry({ firstName: 'Jane', lastName: 'Smith', email: 'jane@example.com' })
+
+    render(<App sendGreeting={simulator} />)
+
+    expect(await screen.findByRole('cell', { name: 'John' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'Doe' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'john@example.com' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'Jane' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'Smith' })).toBeInTheDocument()
+    expect(screen.getByRole('cell', { name: 'jane@example.com' })).toBeInTheDocument()
+  })
 })

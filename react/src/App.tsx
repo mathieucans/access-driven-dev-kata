@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { Entry } from './domain/entry'
 import { SendGreetingSimulator } from './adapter/send-greeting.simulator'
 
 interface AppProps {
@@ -5,6 +7,12 @@ interface AppProps {
 }
 
 function App({ sendGreeting }: AppProps) {
+  const [entries, setEntries] = useState<Entry[]>([])
+
+  useEffect(() => {
+    sendGreeting.listEntries().then(setEntries)
+  }, [sendGreeting])
+
   return (
     <>
       <h1>Greeting App</h1>
@@ -17,7 +25,16 @@ function App({ sendGreeting }: AppProps) {
             <th>Selected</th>
           </tr>
         </thead>
-        <tbody></tbody>
+        <tbody>
+          {entries.map((entry) => (
+            <tr key={entry.email}>
+              <td>{entry.firstName}</td>
+              <td>{entry.lastName}</td>
+              <td>{entry.email}</td>
+              <td></td>
+            </tr>
+          ))}
+        </tbody>
       </table>
     </>
   )
