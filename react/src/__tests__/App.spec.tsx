@@ -1,10 +1,13 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../App'
 import { SendGreetingSimulator } from '../adapter/send-greeting.simulator'
+import { AddPeopleDialogPage } from '@/__tests__/AddPeopleDialogPage'
+import { ApplicationPage } from '@/__tests__/ApplicationPage'
 
 describe('App', () => {
   let simulator: SendGreetingSimulator
+  const page = new ApplicationPage()
 
   beforeEach(() => {
     simulator = new SendGreetingSimulator()
@@ -12,17 +15,16 @@ describe('App', () => {
 
   it('should have a title with the text "Greeting App"', async () => {
     render(<App sendGreeting={simulator} />)
-    expect(await screen.findByRole('heading', { name: 'Greeting App' })).toBeInTheDocument()
+
+    expect(page.title()).toHaveTextContent('Greeting App')
   })
 
   it('should display a table labelled "Address Book entries"', async () => {
     render(<App sendGreeting={simulator} />)
-    expect(await screen.findByRole('table', { name: 'Address Book entries' })).toBeInTheDocument()
 
-    expect(screen.getByRole('columnheader', { name: 'First name' })).toBeInTheDocument()
-    expect(screen.getByRole('columnheader', { name: 'Last name' })).toBeInTheDocument()
-    expect(screen.getByRole('columnheader', { name: 'Email' })).toBeInTheDocument()
-    expect(screen.getByRole('columnheader', { name: 'Selected' })).toBeInTheDocument()
+    expect(page.addressBookTable()).toBeInTheDocument()
+
+    expect(page.addressBookHeaders()).toEqual('| First name | Last name | Email | Selected |')
   })
 
   it('should display entries from the simulator', async () => {
@@ -31,50 +33,50 @@ describe('App', () => {
 
     render(<App sendGreeting={simulator} />)
 
-    expect(await screen.findByRole('cell', { name: 'John' })).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'Doe' })).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'john@example.com' })).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'Jane' })).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'Smith' })).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'jane@example.com' })).toBeInTheDocument()
+    const addressBookTableRows = await page.addressBookTableRows()
+    expect(addressBookTableRows).toEqual([
+      '| First name | Last name | Email | Selected |',
+      '| John | Doe | john@example.com |  |',
+      '| Jane | Smith | jane@example.com |  |',
+    ])
   })
 
   it('should open a dialog to add people when clicking the "Add people" button', async () => {
     render(<App sendGreeting={simulator} />)
 
-    expect(screen.queryByRole('dialog', { name: 'Add people to address book' })).not.toBeInTheDocument()
+    await page.clickAddPeople()
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add people' }))
-
-    expect(screen.getByRole('dialog', { name: 'Add people to address book' })).toBeInTheDocument()
+    expect(page.addPeopleDialog()).toBeInTheDocument()
   })
 
   it('should close the dialog when clicking the cancel button', async () => {
     render(<App sendGreeting={simulator} />)
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add people' }))
-    const dialog = screen.getByRole('dialog', { name: 'Add people to address book' })
+    await page.clickAddPeople()
+    const dialog = new AddPeopleDialogPage(page.addPeopleDialog())
 
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    await dialog.clickCancel()
 
-    expect(screen.queryByRole('dialog', { name: 'Add people to address book' })).not.toBeInTheDocument()
+    expect(dialog.element).not.toBeVisible()
   })
 
   it('should add a new entry to the table when filling and submitting the form', async () => {
     render(<App sendGreeting={simulator} />)
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add people' }))
-    const dialog = screen.getByRole('dialog', { name: 'Add people to address book' })
+    await page.clickAddPeople()
+    const dialog = new AddPeopleDialogPage(page.addPeopleDialog())
 
-    await userEvent.type(within(dialog).getByLabelText('First name'), 'Alice')
-    await userEvent.type(within(dialog).getByLabelText('Last name'), 'Martin')
-    await userEvent.type(within(dialog).getByLabelText('Email'), 'alice@example.com')
+    await dialog.fillFirstName('Alice')
+    await dialog.fillLastName('Martin')
+    await dialog.fillEmail('alice@example.com')
 
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Ok' }))
+    await dialog.clickOk()
 
-    expect(screen.getByRole('cell', { name: 'Alice' })).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'Martin' })).toBeInTheDocument()
-    expect(screen.getByRole('cell', { name: 'alice@example.com' })).toBeInTheDocument()
+    const addressBookTableRows = await page.addressBookTableRows()
+    expect(addressBookTableRows).toEqual([
+      '| First name | Last name | Email | Selected |',
+      '| Alice | Martin | alice@example.com |  |',
+    ])
   })
 
   it('should send a greeting only to selected entries', async () => {
@@ -84,10 +86,10 @@ describe('App', () => {
 
     render(<App sendGreeting={simulator} />)
 
-    await userEvent.click(await screen.findByRole('checkbox', { name: 'Select John Doe' }))
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Select Jane Smith' }))
+    await page.select('John Doe')
+    await page.select('Jane Smith')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await page.clickSend()
 
     expect(simulator.greetsSent()).toEqual([
       {
