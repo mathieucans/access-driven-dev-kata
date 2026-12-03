@@ -97,7 +97,9 @@ Guided kata instructions
 
 ### Clues :
 
-- Adapter contract testing
-- Page object
+- [Page object](https://martinfowler.com/bliki/PageObject.html)
+- [Adapter contract testing](https://adapter-contract-testing.github.io/adapter-contract-testing-papers/)
+- [Testing library queries](https://testing-library.com/docs/queries/about/)
+- [ARIA Patterns](https://www.w3.org/WAI/ARIA/apg/patterns/)
 
 ![Improve your tests with page object](./coarse-grained-test.png)
