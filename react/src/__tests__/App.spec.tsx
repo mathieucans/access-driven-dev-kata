@@ -1,5 +1,4 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { render } from '@testing-library/react'
 import App from '../App'
 import { SendGreetingSimulator } from '../adapter/send-greeting.simulator'
 import { AddPeopleDialogPage } from '@/__tests__/AddPeopleDialogPage'
@@ -13,14 +12,21 @@ describe('App', () => {
     simulator = new SendGreetingSimulator()
   })
 
-  it('should have a title with the text "Greeting App"', async () => {
+  async function renderComponent() {
     render(<App sendGreeting={simulator} />)
+
+    // hack to wait component to be render with asynchronous initialization
+    await new Promise<void>((r) => setTimeout(r, 0))
+  }
+
+  it('should have a title with the text "Greeting App"', async () => {
+    await renderComponent()
 
     expect(page.title()).toHaveTextContent('Greeting App')
   })
 
   it('should display a table labelled "Address Book entries"', async () => {
-    render(<App sendGreeting={simulator} />)
+    await renderComponent()
 
     expect(page.addressBookTable()).toBeInTheDocument()
 
@@ -31,7 +37,7 @@ describe('App', () => {
     await simulator.storeEntry({ firstName: 'John', lastName: 'Doe', email: 'john@example.com' })
     await simulator.storeEntry({ firstName: 'Jane', lastName: 'Smith', email: 'jane@example.com' })
 
-    render(<App sendGreeting={simulator} />)
+    await renderComponent()
 
     const addressBookTableRows = await page.addressBookTableRows()
     expect(addressBookTableRows).toEqual([
@@ -42,7 +48,7 @@ describe('App', () => {
   })
 
   it('should open a dialog to add people when clicking the "Add people" button', async () => {
-    render(<App sendGreeting={simulator} />)
+    await renderComponent()
 
     await page.clickAddPeople()
 
@@ -50,7 +56,7 @@ describe('App', () => {
   })
 
   it('should close the dialog when clicking the cancel button', async () => {
-    render(<App sendGreeting={simulator} />)
+    await renderComponent()
 
     await page.clickAddPeople()
     const dialog = new AddPeopleDialogPage(page.addPeopleDialog())
@@ -61,7 +67,7 @@ describe('App', () => {
   })
 
   it('should add a new entry to the table when filling and submitting the form', async () => {
-    render(<App sendGreeting={simulator} />)
+    await renderComponent()
 
     await page.clickAddPeople()
     const dialog = new AddPeopleDialogPage(page.addPeopleDialog())
@@ -84,7 +90,7 @@ describe('App', () => {
     await simulator.storeEntry({ firstName: 'Jane', lastName: 'Smith', email: 'jane@example.com' })
     await simulator.storeEntry({ firstName: 'Bob', lastName: 'Brown', email: 'bob@example.com' })
 
-    render(<App sendGreeting={simulator} />)
+    await renderComponent()
 
     await page.select('John Doe')
     await page.select('Jane Smith')

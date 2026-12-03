@@ -18,7 +18,6 @@ export class ApplicationPage {
   }
 
   async addressBookTableRows() {
-    await new Promise<void>((r) => setTimeout(r, 0))
     const rows = within(this.addressBookTable()).getAllByRole('row').slice(1)
     const stringRows = rows.map((row) =>
       within(row)
